@@ -1,150 +1,147 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AUZEF – Öğrenci Sistemi</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUZEF – Öğrenci Sistemi</title>
 
-  <style>
-    :root{
-      --yellow:#f2c94c;
-      --yellow-soft:#f7e3a3;
-      --bg:#f4f5f6;
-      --text:#2c2c2c;
-    }
+<style>
+:root{
+  --yellow:#f2c94c;
+  --yellow-soft:#f7e3a3;
+  --bg:#f4f5f6;
+  --text:#2c2c2c;
+}
 
-    *{
-      box-sizing:border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+*{
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
 
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-    }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
 
-    /* ===== LOGIN ===== */
-    .center{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
+/* LOGIN */
+.center{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
 
-    .login-card{
-      width:92%;
-      max-width:380px;
-      background:#fff;
-      padding:28px 24px;
-      border-radius:26px;
-      border:4px solid var(--yellow-soft);
-      box-shadow:0 10px 25px rgba(0,0,0,.08);
-    }
+.login-card{
+  width:92%;
+  max-width:380px;
+  background:#fff;
+  padding:28px 24px;
+  border-radius:26px;
+  border:4px solid var(--yellow-soft);
+}
 
-    .logo{
-      display:flex;
-      justify-content:center;
-      margin-bottom:16px;
-    }
+.logo{
+  display:flex;
+  justify-content:center;
+  margin-bottom:16px;
+}
 
-    .logo img{
-      max-width:140px;
-    }
+.logo img{
+  max-width:140px;
+}
 
-    h2{
-      text-align:center;
-      margin-bottom:18px;
-      font-weight:600;
-    }
+h2{
+  text-align:center;
+  margin-bottom:18px;
+}
 
-    input{
-      width:100%;
-      padding:12px 14px;
-      margin-bottom:12px;
-      border-radius:16px;
-      border:2px solid #e5e5e5;
-      font-size:15px;
-    }
+input{
+  width:100%;
+  padding:12px 14px;
+  margin-bottom:12px;
+  border-radius:16px;
+  border:2px solid #e5e5e5;
+  font-size:15px;
+}
 
-    button{
-      width:100%;
-      padding:12px;
-      border-radius:18px;
-      border:none;
-      background:var(--yellow);
-      font-size:16px;
-      font-weight:600;
-      cursor:pointer;
-    }
+button{
+  width:100%;
+  padding:12px;
+  border-radius:18px;
+  border:none;
+  background:var(--yellow);
+  font-size:16px;
+  font-weight:600;
+}
 
-    .error{
-      display:none;
-      text-align:center;
-      color:#c0392b;
-      margin-top:10px;
-    }
+.error{
+  display:none;
+  text-align:center;
+  color:#c0392b;
+  margin-top:10px;
+}
 
-    /* ===== CONTENT ===== */
-    .page{
-      display:none;
-      max-width:900px;
-      margin:0 auto;
-      padding:18px;
-    }
+/* CONTENT */
+.page{
+  display:none;
+  max-width:900px;
+  margin:0 auto;
+  padding:18px;
+}
 
-    .top-logo{
-      display:flex;
-      justify-content:center;
-      margin:12px 0 20px;
-    }
+.top-logo{
+  display:flex;
+  justify-content:center;
+  margin:16px 0 22px;
+}
 
-    .top-logo img{
-      max-width:160px;
-    }
+.top-logo img{
+  max-width:160px;
+}
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:16px;
-    }
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
 
-    .card{
-      background:#fff;
-      padding:16px;
-      border-radius:26px;
-      border:4px solid var(--yellow-soft);
-    }
+.card{
+  background:#fff;
+  padding:16px;
+  border-radius:26px;
+  border:4px solid var(--yellow-soft);
+}
 
-    .course{
-      font-size:14px;
-      font-weight:600;
-      margin-bottom:12px;
-    }
+.course{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+}
 
-    .row{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-    .grade{
-      background:var(--yellow);
-      padding:6px 16px;
-      border-radius:16px;
-      font-size:18px;
-      font-weight:700;
-    }
-  </style>
+.grade{
+  background:var(--yellow);
+  padding:6px 16px;
+  border-radius:16px;
+  font-size:18px;
+  font-weight:700;
+}
+</style>
 </head>
 
 <body>
 
-<!-- ===== LOGIN ===== -->
+<!-- LOGIN -->
 <div class="center" id="login">
   <div class="login-card">
     <div class="logo">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Istanbul_University_logo.svg/512px-Istanbul_University_logo.svg.png">
+      <img src="https://i.imgur.com/CtfVJ9r.jpeg">
     </div>
 
     <h2>Öğrenci Girişi</h2>
@@ -157,83 +154,43 @@
   </div>
 </div>
 
-<!-- ===== CONTENT ===== -->
+<!-- CONTENT -->
 <div class="page" id="content">
-
   <div class="top-logo">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Istanbul_University_logo.svg/512px-Istanbul_University_logo.svg.png">
+    <img src="https://i.imgur.com/CtfVJ9r.jpeg">
   </div>
 
   <div class="grid">
 
-    <div class="card">
-      <div class="course">ATATÜRK İLKELERİ VE İNKILAP TARİHİ I</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DD</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">İSTATİSTİK</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">FF</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">MİKRO İKTİSAT</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DD</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">MUHASEBEYE GİRİŞ</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">CC</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">TEMEL MATEMATİK</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">FF</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">TÜRK DİLİ I</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DD</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">YABANCI DİL I</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">CC</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">MUHASEBE</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DC</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">ÖRGÜTSEL DAVRANIŞ</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DC</span></div>
-    </div>
-
-    <div class="card">
-      <div class="course">TİCARET HUKUKU</div>
-      <div class="row"><span>Harf Notu</span><span class="grade">DC</span></div>
-    </div>
+    <div class="card"><div class="course">ATATÜRK İLKELERİ VE İNKILAP TARİHİ I</div><div class="row"><span>Harf Notu</span><span class="grade">DD</span></div></div>
+    <div class="card"><div class="course">İSTATİSTİK</div><div class="row"><span>Harf Notu</span><span class="grade">FF</span></div></div>
+    <div class="card"><div class="course">MİKRO İKTİSAT</div><div class="row"><span>Harf Notu</span><span class="grade">DD</span></div></div>
+    <div class="card"><div class="course">MUHASEBEYE GİRİŞ</div><div class="row"><span>Harf Notu</span><span class="grade">CC</span></div></div>
+    <div class="card"><div class="course">TEMEL MATEMATİK</div><div class="row"><span>Harf Notu</span><span class="grade">FF</span></div></div>
+    <div class="card"><div class="course">TÜRK DİLİ I</div><div class="row"><span>Harf Notu</span><span class="grade">DD</span></div></div>
+    <div class="card"><div class="course">YABANCI DİL I</div><div class="row"><span>Harf Notu</span><span class="grade">CC</span></div></div>
+    <div class="card"><div class="course">MUHASEBE</div><div class="row"><span>Harf Notu</span><span class="grade">DC</span></div></div>
+    <div class="card"><div class="course">ÖRGÜTSEL DAVRANIŞ</div><div class="row"><span>Harf Notu</span><span class="grade">DC</span></div></div>
+    <div class="card"><div class="course">TİCARET HUKUKU</div><div class="row"><span>Harf Notu</span><span class="grade">DC</span></div></div>
 
   </div>
 </div>
 
 <script>
-  const USER = "98716251781";
-  const PASS = "VfZfCDFg436456";
+const USER = "98716251781";
+const PASS = "VfZfCDFg436456";
 
-  function login(){
-    const u = document.getElementById("user").value.trim();
-    const p = document.getElementById("pass").value.trim();
+function login(){
+  const u = document.getElementById("user").value.trim();
+  const p = document.getElementById("pass").value.trim();
 
-    if(u === USER && p === PASS){
-      document.getElementById("login").style.display = "none";
-      document.getElementById("content").style.display = "block";
-    } else {
-      document.getElementById("err").style.display = "block";
-    }
+  if(u === USER && p === PASS){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="block";
+  } else {
+    document.getElementById("err").style.display="block";
   }
+}
 </script>
 
 </body>
